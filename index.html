@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>StudyGPT | GSEB Class 11</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:#f1f5f9;
+  min-height:100vh;
+}
+header {
+  padding:20px;
+  border-bottom:1px solid #293548;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo { font-size:23px;font-weight:bold;color:#60a5fa; }
+.logo span { color:white; }
+.profile { color:#cbd5e1;font-size:13px; }
+.container { max-width:1050px;margin:auto;padding:25px 18px; }
+.welcome { margin:15px 0 25px; }
+.welcome h1 { font-size:28px;margin-bottom:9px; }
+.welcome p { color:#94a3b8;line-height:1.5; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.card {
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:15px;
+  padding:19px;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover { border-color:#60a5fa;transform:translateY(-2px); }
+.card .emoji { font-size:27px; }
+.card h3 { margin:12px 0 7px;font-size:16px; }
+.card p { font-size:13px;color:#94a3b8;line-height:1.5; }
+.section-title { margin:30px 0 14px;font-size:19px; }
+.panel {
+  background:#1e293b;
+  border:1px solid #334155;
+  padding:18px;
+  border-radius:15px;
+  margin-top:16px;
+}
+select,textarea,input {
+  width:100%;
+  background:#101827;
+  color:white;
+  border:1px solid #475569;
+  border-radius:9px;
+  padding:12px;
+  margin-top:10px;
+  font-size:14px;
+}
+textarea { resize:vertical;min-height:90px; }
+button {
+  background:#3b82f6;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:12px;
+}
+button:hover { background:#2563eb; }
+.output {
+  white-space:pre-wrap;
+  color:#dbeafe;
+  line-height:1.7;
+  margin-top:15px;
+}
+footer {
+  text-align:center;
+  color:#64748b;
+  font-size:12px;
+  padding:30px;
+}
+@media(min-width:700px) {
+  .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Study<span>GPT</span> 📚</div>
+  <div class="profile">GSEB • Class 11 Arts</div>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <h1>Your Personal Study Assistant 👋</h1>
+    <p>Learn smarter. Understand better. Prepare confidently.</p>
+    <p style="margin-top:9px;color:#60a5fa">
+      ગુજરાતીમાં • हिंदी में • In English
+    </p>
+  </section>
+
+  <h2 class="section-title">What do you want to study?</h2>
+
+  <section class="grid">
+    <div class="card" onclick="choose('Generate chapter-wise notes')">
+      <div class="emoji">📝</div>
+      <h3>Generate Notes</h3>
+      <p>Create organized and easy chapter notes.</p>
+    </div>
+
+    <div class="card" onclick="choose('Explain a topic in easy language')">
+      <div class="emoji">💡</div>
+      <h3>Easy Explanation</h3>
+      <p>Understand difficult topics simply.</p>
+    </div>
+
+    <div class="card" onclick="choose('Solve my question step by step')">
+      <div class="emoji">❓</div>
+      <h3>Question Solver</h3>
+      <p>Get step-by-step answers.</p>
+    </div>
+
+    <div class="card" onclick="choose('Prepare a chapter revision sheet')">
+      <div class="emoji">📖</div>
+      <h3>Quick Revision</h3>
+      <p>Revise important chapter concepts.</p>
+    </div>
+
+    <div class="card" onclick="choose('Create a practice quiz')">
+      <div class="emoji">🧠</div>
+      <h3>Practice Quiz</h3>
+      <p>Test your knowledge.</p>
+    </div>
+
+    <div class="card" onclick="choose('Prepare an exam-ready answer')">
+      <div class="emoji">🎯</div>
+      <h3>Exam Preparation</h3>
+      <p>Prepare structured exam answers.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Ask StudyGPT</h2>
+    <p style="color:#94a3b8;font-size:13px;margin-top:7px">
+      Select your subject and write your question.
+    </p>
+
+    <select id="subject">
+      <option value="">Select Subject</option>
+      <option>History</option>
+      <option>Geography</option>
+      <option>Psychology</option>
+      <option>Sociology</option>
+      <option>Political Science</option>
+      <option>Economics</option>
+      <option>English</option>
+      <option>Gujarati</option>
+      <option>Hindi</option>
+      <option>Other</option>
+    </select>
+
+    <select id="language">
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Gujarati</option>
+    </select>
+
+    <textarea id="question" placeholder="Ask anything about your studies..."></textarea>
+
+    <button onclick="ask()">Prepare Question</button>
+
+    <div class="output" id="output"></div>
+  </section>
+</main>
+
+<footer>
+  StudyGPT • GSEB Class 11 Arts • Made for better learning
+</footer>
+
+<script>
+function choose(text) {
+  document.getElementById("question").value = text + ": ";
+  document.getElementById("question").focus();
+}
+
+function ask() {
+  const subject = document.getElementById("subject").value;
+  const question = document.getElementById("question").value.trim();
+  const output = document.getElementById("output");
+
+  if (!subject || !question) {
+    output.textContent = "Please select a subject and enter your question.";
+    return;
+  }
+
+  output.textContent =
+    "Your question is ready!\n\n" +
+    "Subject: " + subject +
+    "\nQuestion: " + question +
+    "\n\nAI connection will be activated in the next development stage.";
+}
+</script>
+</body>
+</html>
